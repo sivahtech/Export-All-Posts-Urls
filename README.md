@@ -1,14 +1,21 @@
-# Export All Posts / Pages URLs
+# Export All Posts / Pages URLs — development candidate
 
-A small historical WordPress administration utility by [Sivah Tech](https://sivahtech.com/) for assembling a page and post URL inventory. The original implementation adds an **Export Posts/Pages** menu and displays a table of selected posts or pages with their URLs. The historical documentation lists copy, print, CSV, Excel and PDF export options.
+A WordPress administration utility by [Sivah Tech](https://sivahtech.com/) for assembling a published page and post URL inventory.
 
-## Compatibility and scope
+**Draft only:** 1.1.0-dev targets WordPress 6.7+ and PHP 8.3+. Compatibility and security are not certified; do not install on production before staging QA. The default branch retains the historical release.
 
-This is a legacy repository, not a newly tested release. Its original `readme.txt` records testing up to WordPress 5.8, and the PHP plugin header records version 1.0. Current WordPress/PHP compatibility, the bundled libraries and security have not been independently audited for this release. Do not install it directly on production; use a backed-up staging environment and an up-to-date, reviewed URL-export method instead.
+## Proposed changes
 
-- The checked-in settings screen enables the standard **Pages** and **Posts** selections. The all-types and custom-post-type choices are disabled in this build; do not assume those features are available.
-- The menu is registered for WordPress users with `manage_options`.
-- Retained historical documentation: [readme.txt](readme.txt).
+- Administrator-only export with POST and WordPress nonce verification.
+- Explicit standard Posts/Pages allowlist; excludes drafts, private and password-protected content.
+- Paginated native admin preview (50 records per page) and streamed CSV (up to 200 per query). Avoid editing content during an export.
+- Escaped HTML output and spreadsheet formula-injection mitigation; always treat CSV as untrusted data.
+- No legacy vendor scripts are enqueued. CSV works in spreadsheets; use browser print for current preview. The old direct XLSX, PDF and copy buttons are not included in this candidate.
+- No new external requests, tracking or stored settings.
+
+## Validation before release
+
+Review third-party license notices and legacy assets before packaging. Run PHP lint and the mocked smoke checks (PHP 8.3+): php tests/smoke.php. Then test with a backed-up WordPress staging site: published posts and pages; private, draft and password-protected exclusions; administrator vs lower roles; missing/invalid nonce and malformed input; large multi-page CSV, UTF-8, formula-like titles, URLs and date accuracy. Check unrelated admin pages and plugin conflicts. Do not claim WordPress.org listing or compatibility until independently verified.
 
 ## URL inventory workflow for migrations and SEO audits
 
@@ -33,4 +40,4 @@ For a broader QA process, see the [technical SEO audit checklist](https://sivaht
 
 If you find an issue in this repository, use GitHub Issues with a minimal reproducible example and WordPress/PHP version. Do not post credentials, private URLs or customer information. The original documentation identifies GPLv2 or later; refer to `readme.txt` for the historical license notice.
 
-This documentation does not certify the plugin as secure or compatible with a current production environment. No plugin code, version, feature availability, or license terms have been changed.
+This development candidate is not a released or independently certified build.
