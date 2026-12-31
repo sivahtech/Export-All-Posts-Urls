@@ -1,0 +1,22 @@
+name: PHP smoke checks
+on:
+  push:
+    branches: [dev/url-inventory-hardening]
+  pull_request:
+    branches: [master]
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: PHP lint and mocked smoke tests
+        run: |
+          php -v
+          php -l export-all-posts-urls.php
+          php -l functions.php
+          php -l sh-export-post-settings.php
+          php -l tests/smoke.php
+          php tests/smoke.php
